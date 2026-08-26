@@ -15,7 +15,7 @@ async def get_anam_token():
             "https://api.anam.ai/v1/auth/session-token",
             headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
             json={"personaConfig": {
-                "name": "Farah",
+                "name": "Dr. Ahmed Khan",
                 "avatarId": avatar_id,
                 "voiceId": voice_id,
                 "brainType": "NONE",

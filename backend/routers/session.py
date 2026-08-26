@@ -28,15 +28,15 @@ async def summarize(body: SummarizeRequest):
         return {"summary": "No conversation to summarize."}
 
     transcript = "\n".join(
-        f"{'Doctor' if m.role == 'user' else 'Farah'}: {m.text}"
+        f"{'Rep' if m.role == 'user' else 'Dr. Khan'}: {m.text}"
         for m in body.messages
     )
 
     system_prompt = (
-        "You are a session summarizer for a medical training simulation. "
-        "Given a conversation transcript between a doctor (user) and Farah Siddiqui (a 69-year-old patient with suspected early symptomatic Alzheimer's disease), return a JSON object with exactly two keys:\n"
-        "1. \"summary\": a 2-3 sentence paragraph summarising what history the doctor took and what the patient disclosed. Start with 'During this session...'. Skip greetings.\n"
-        "2. \"topics\": a JSON array of 2-5 short topic labels (3-5 words each) representing the history areas covered. Example: [\"Chief Complaint\", \"Emotional State\", \"Future Pregnancy Concerns\"]\n"
+        "You are a session summarizer for a pharmaceutical rep training simulation. "
+        "Given a conversation transcript between a medical representative (user) and Dr. Ahmed Khan (an AI consultant neurologist being detailed on Kisunla/donanemab for early symptomatic Alzheimer's disease), return a JSON object with exactly two keys:\n"
+        "1. \"summary\": a 2-3 sentence paragraph summarising what the rep detailed, which objections or challenges the doctor raised, and how well the rep handled them. Start with 'During this session...'. Skip greetings.\n"
+        "2. \"topics\": a JSON array of 2-5 short topic labels (3-5 words each) representing the discussion areas covered. Example: [\"Patient Selection\", \"ARIA Safety Monitoring\", \"Comparison With Lecanemab\"]\n"
         "Return ONLY valid JSON, no markdown, no explanation."
     )
 

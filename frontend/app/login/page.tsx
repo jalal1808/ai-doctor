@@ -52,10 +52,10 @@ export default function LoginPage() {
             style={{ height: "clamp(72px, 10vw, 110px)", objectFit: "contain", marginBottom: "clamp(10px, 1.5vh, 18px)" }}
           />
           <p style={{ fontSize: "clamp(12px, 1.2vw, 16px)", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#102643", margin: 0 }}>
-            AI Patient Simulator
+            AI Doctor Simulation
           </p>
           <p style={{ fontSize: "clamp(11px, 1vw, 14px)", color: "#9ca3af", marginTop: 6, letterSpacing: "0.05em" }}>
-            HCP Training Platform
+            Medical Rep Training Platform
           </p>
         </div>
 

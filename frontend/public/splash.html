@@ -1,281 +1,222 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kisnula AI Patient Simulator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-:root {
-    --cream: #f8f2f2;
-    --ink: #10132a;
-    --slate: #2e2e43;
-    --red: #e2231c;
-    --red-soft: #ff5b53;
-    --muted: #6b7280;
-}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Welcome · AI Doctor Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --red:#D52B1E; --red-bright:#e0362a; --red-dark:#b8241a;
+    --ink:#1a1a1a; --muted:#2f2f2f; --muted-2:#6b6b6b;
+    --panel-1:#f6f6f7; --panel-2:#fdfdfd; --panel-3:#f1f1f3;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+  body{
+    font-family:"Montserrat",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--panel-2);
+  }
 
-* {
-    box-sizing: border-box;
-}
+  /* Real flex layout — fills the viewport exactly, both axes, at every
+     window size. No baked-in raster to scale/crop/letterbox: the text
+     panel reflows (never cropped), the photo panel crops its own image
+     via object-fit:cover (reframing, not stretching — no distortion). */
+  .shell{
+    display:flex;
+    width:100vw;height:100dvh;
+    overflow:hidden;
+  }
 
-html, body {
-    min-height: 100%;
-    margin: 0;
-}
+  /* ── Left — real text, always fully visible ─────────────────────── */
+  .left{
+    flex:1 1 auto;min-width:0;
+    container-type:inline-size;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+    padding:clamp(22px,4vh,42px) clamp(20px,8.6cqw,62px);
+    min-width:0;
+    background:
+      radial-gradient(85% 70% at 42% 44%, #ffffff 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0) 78%),
+      linear-gradient(155deg, #eeeef0 0%, #f7f7f8 40%, #f3f3f5 72%, #ededf0 100%);
+  }
+  /* Soft Lilly-red ribbon sweeping across the lower-left corner. */
+  .wave{
+    position:absolute;left:0;bottom:0;
+    width:96%;height:auto;
+    pointer-events:none;user-select:none;
+  }
+  .left > *:not(.wave){position:relative;z-index:1;}
 
-body {
-    color: var(--slate);
-    background: var(--cream);
-    font-family: "Poppins", Arial, sans-serif;
-}
+  .logo{height:clamp(34px,7.6vh,78px);width:auto;flex-shrink:0;}
 
-.hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--cream);
-}
+  .hero{max-width:520px;width:100%;}
+  .eyebrow{
+    font-weight:700;color:var(--red);margin:0;
+    font-size:clamp(11px,2.96cqw,18px);letter-spacing:0.15em;
+  }
+  h1{
+    font-weight:800;line-height:1.07;margin:0;
+    font-size:clamp(28px,12.7cqw,76px);
+    letter-spacing:-0.015em;
+    margin-top:clamp(8px,1.4vh,18px);
+  }
+  h1 span{display:block;}
+  h1 .line-ink{color:var(--ink);}
+  h1 .line-red{color:var(--red);}
 
-.hero__panel {
-    position: relative;
-    z-index: 1;
-    flex: 0 0 48%;
-    max-width: 48%;
-    display: flex;
-    flex-direction: column;
-    padding: clamp(28px, 4.5vh, 56px) clamp(28px, 5vw, 76px);
-}
+  .subtitle{
+    color:var(--muted);margin:0;font-weight:500;
+    font-size:clamp(14px,4.24cqw,26px);line-height:1.45;
+    margin-top:clamp(12px,2.4vh,30px);
+  }
 
-.hero__waves {
-    position: absolute;
-    z-index: 0;
-    left: 0;
-    bottom: 0;
-    width: 62%;
-    height: 34%;
-    pointer-events: none;
-}
+  .start-btn{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:16px;
+    width:min(460px,100%);
+    background:linear-gradient(180deg,var(--red-bright) 0%,var(--red) 58%,var(--red-dark) 100%);
+    color:#fff;font-weight:600;font-family:inherit;
+    border:none;cursor:pointer;text-align:left;
+    margin-top:clamp(16px,3.2vh,40px);
+    padding:clamp(13px,2.65vh,25px) clamp(20px,6.06cqw,36px);
+    border-radius:999px;font-size:clamp(15px,4.14cqw,25px);
+    box-shadow:0 12px 26px rgba(180,30,20,0.28);
+    transition:background .15s ease, box-shadow .15s ease, transform .1s ease;
+  }
+  .start-btn:hover{
+    background:linear-gradient(180deg,#e84639 0%,#c72c1f 58%,var(--red-dark) 100%);
+    box-shadow:0 16px 32px rgba(180,30,20,0.38);
+  }
+  .start-btn:active{transform:scale(0.98);}
+  .start-btn:focus-visible{outline:3px solid #7a1610;outline-offset:4px;}
+  .start-btn svg{flex-shrink:0;width:clamp(17px,4.78cqw,29px);height:auto;transition:transform .15s ease;}
+  .start-btn:hover svg{transform:translateX(5px);}
 
-.hero__logo {
-    align-self: flex-start;
-    flex: none;
-    height: clamp(34px, 4.6vw, 52px);
-    width: auto;
-    object-fit: contain;
-}
+  .footer-note{display:flex;align-items:center;gap:clamp(9px,2.5cqw,15px);flex-shrink:0;}
+  .footer-note .bar{width:3px;align-self:stretch;background:var(--red);min-height:clamp(18px,2.6vh,28px);}
+  .footer-note span{font-size:clamp(11px,2.84cqw,17px);color:var(--muted-2);font-weight:500;}
 
-.hero__body {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-top: clamp(24px, 6vh, 64px);
-}
+  /* ── Right — photo + cards ────────────────────────────────────────
+     The two info cards are baked into the raster, so the panel cannot be
+     given an arbitrary shape: a crop slices a card off, and a letterbox
+     leaves dead bands down the sides. So the panel takes the image's OWN
+     aspect ratio — full viewport height, width derived from it. `cover`
+     then fits it exactly: edge to edge, no band, nothing cropped. The
+     text panel absorbs all the width variation instead. */
+  .right{
+    flex:0 0 auto;
+    height:100%;
+    aspect-ratio:972 / 941;
+    position:relative;
+    background:#e9eaee;
+    overflow:hidden;
+  }
+  .right img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    display:block;
+    user-select:none;-webkit-user-drag:none;
+  }
+  /* Feathers the seam so the photo's wall melts into the left panel. */
+  .right::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5%;
+    background:linear-gradient(90deg, #ededf0 0%, rgba(237,237,240,0) 100%);
+    pointer-events:none;
+  }
 
-.hero__kicker {
-    margin: 0;
-    color: var(--red);
-    font-size: clamp(12px, 1vw, 14px);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.hero__heading {
-    margin: clamp(14px, 2vh, 22px) 0 0;
-    color: var(--ink);
-    font-size: clamp(32px, 4vw, 50px);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-}
-
-.hero__intro {
-    max-width: 30em;
-    margin: clamp(16px, 2.4vh, 26px) 0 0;
-    color: var(--slate);
-    font-size: clamp(15px, 1.25vw, 18px);
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-.hero__start {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    width: min(100%, 430px);
-    margin-top: clamp(40px, 7vh, 72px);
-    padding: clamp(15px, 2vh, 20px) clamp(20px, 2.4vw, 28px);
-    background: linear-gradient(135deg, var(--red) 0%, #c81810 100%);
-    color: #fff;
-    font-family: inherit;
-    font-size: clamp(16px, 1.4vw, 19px);
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    border: none;
-    border-radius: 14px;
-    box-shadow: 0 14px 30px rgba(226, 35, 28, 0.28);
-    cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.hero__start:hover,
-.hero__start:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 36px rgba(226, 35, 28, 0.34);
-}
-
-.hero__start-arrow {
-    font-size: 1.2em;
-    line-height: 1;
-}
-
-.hero__footer {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: clamp(24px, 5vh, 48px);
-}
-
-.hero__footer-bar {
-    flex: 0 0 auto;
-    width: 3px;
-    height: 18px;
-    background: var(--red);
-    border-radius: 2px;
-}
-
-.hero__footer-text {
-    margin: 0;
-    color: var(--muted);
-    font-size: clamp(13px, 1vw, 15px);
-}
-
-.hero__photo-panel {
-    position: relative;
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.hero__photo-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 -1px;
-    width: 90px;
-    background: linear-gradient(90deg, var(--cream) 0%, rgba(248, 242, 242, 0) 100%);
-    z-index: 1;
-}
-
-.hero__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-}
-
-@media (max-width: 880px) {
-    body {
-        overflow-x: hidden;
+  /* Stack when narrow, and when the window is too square for the split to
+     work: the photo panel is height x 1.033 wide, so below about 7:5 it
+     would leave the text column too narrow for the headline. Stacked, the
+     photo keeps the same aspect-locked, full-bleed treatment. */
+  @media (max-width: 860px), (max-aspect-ratio: 7/5){
+    html,body{overflow:auto;height:auto;}
+    .shell{flex-direction:column;height:auto;min-height:100dvh;}
+    .left{
+      flex:1 1 auto;order:2;
+      /* gap sets the floor so the stack never collapses on a short screen;
+         space-between then spreads whatever height is left over. */
+      justify-content:space-between;gap:clamp(18px,3.5vh,30px);
+      padding:clamp(24px,4vh,34px) 6vw clamp(26px,4vh,34px);
     }
-    .hero {
-        flex-direction: column;
-        min-height: auto;
-        width: 100%;
+    .right{
+      flex:0 0 auto;order:1;
+      width:100%;height:auto;
+      aspect-ratio:972 / 941;
     }
-    .hero__panel {
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        order: 2;
-        padding: 28px 6vw 40px;
-    }
-    .hero__photo-panel {
-        order: 1;
-        flex: none;
-        height: 42vh;
-        min-height: 220px;
-    }
-    .hero__photo-panel::before {
-        inset: auto 0 0 0;
-        width: 100%;
-        height: 60px;
-        background: linear-gradient(180deg, rgba(248, 242, 242, 0) 0%, var(--cream) 100%);
-    }
-    .hero__body {
-        margin-top: 20px;
-        min-width: 0;
-    }
-    .hero__intro {
-        max-width: 100%;
-    }
-    .hero__start {
-        width: 100%;
-    }
-    .hero__waves {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero__start {
-        transition: none;
-    }
-}
-    </style>
+    .right::after{display:none;}
+    .logo{height:clamp(34px,6vh,46px);}
+    .eyebrow{font-size:12px;}
+    .left{container-type:normal;}
+    .eyebrow{font-size:clamp(11px,1.5vw,14px);}
+    h1{font-size:clamp(30px,5.6vw,52px);}
+    .subtitle{font-size:clamp(15px,2.4vw,22px);}
+    .start-btn{font-size:clamp(15px,2.2vw,20px);width:min(360px,100%);padding:15px 26px;}
+    .footer-note span{font-size:clamp(12px,1.5vw,15px);}
+    .start-btn svg{width:21px;}
+    .wave{width:130%;opacity:.85;}
+  }
+</style>
 </head>
 <body>
-    <main class="hero">
-        <section class="hero__panel">
-            <svg class="hero__waves" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="none" stroke="#e2231c">
-                    <circle cx="18" cy="150" r="2.6" opacity="0.55" />
-                    <circle cx="18" cy="168" r="2.6" opacity="0.4" />
-                    <circle cx="18" cy="186" r="2.6" opacity="0.28" />
-                    <g opacity="0.16">
-                        <path d="M0 150C160 90 260 210 430 140S680 90 900 150" stroke-width="1.4" />
-                        <path d="M0 168C170 104 270 224 440 156S690 100 900 168" stroke-width="1.2" />
-                        <path d="M0 186C180 118 280 236 450 172S700 112 900 186" stroke-width="1" />
-                        <path d="M0 204C190 132 290 248 460 188S710 124 900 204" stroke-width="0.8" />
-                        <path d="M0 222C200 146 300 258 470 202S720 138 900 222" stroke-width="0.6" />
-                    </g>
-                </g>
-            </svg>
+  <div class="shell">
+    <div class="left">
+      <svg class="wave" viewBox="0 0 640 300" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonFill" x1="0" y1="300" x2="640" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D52B1E" stop-opacity="0.07" />
+            <stop offset="55%" stop-color="#D52B1E" stop-opacity="0.03" />
+            <stop offset="100%" stop-color="#D52B1E" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="ribbonLine" x1="0" y1="300" x2="640" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D52B1E" stop-opacity="0.34" />
+            <stop offset="60%" stop-color="#D52B1E" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#D52B1E" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M-40 320 C 140 250, 330 268, 700 176 L700 320 Z" fill="url(#ribbonFill)" />
+        <path d="M-40 292 C 150 226, 335 246, 700 158" stroke="url(#ribbonLine)" stroke-width="1.6" />
+        <path d="M-40 276 C 152 212, 337 233, 700 143" stroke="url(#ribbonLine)" stroke-width="1.2" />
+        <path d="M-40 261 C 154 198, 339 220, 700 128" stroke="url(#ribbonLine)" stroke-width="1" />
+        <path d="M-40 246 C 156 184, 341 207, 700 113" stroke="url(#ribbonLine)" stroke-width="0.9" />
+        <path d="M-40 231 C 158 170, 343 194, 700  98" stroke="url(#ribbonLine)" stroke-width="0.8" />
+      </svg>
 
-            <img class="hero__logo" src="/lilly-logo.png" alt="Lilly">
+      <img class="logo" src="/lilly-logo.png" alt="Lilly" />
 
-            <div class="hero__body">
-                <p class="hero__kicker">AI Patient Simulator</p>
-                <h1 class="hero__heading">Welcome to the<br>Kisnula Case<br>Simulation</h1>
-                <p class="hero__intro">Assess the patient. Explore the symptoms. Make your clinical decision.</p>
+      <div class="hero">
+        <p class="eyebrow">AI DOCTOR SIMULATION</p>
+        <h1>
+          <span class="line-ink">Welcome to</span>
+          <span class="line-red">AI Doctor</span>
+          <span class="line-red">Simulation</span>
+        </h1>
+        <p class="subtitle">Practice smarter. Engage better.<br />Perform stronger.</p>
 
-                <a class="hero__start" id="startBtn" href="#training">
-                    <span>Start Now</span>
-                    <span class="hero__start-arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
+        <button class="start-btn" id="startBtn" type="button">
+          Start Simulation
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
 
-            <div class="hero__footer">
-                <span class="hero__footer-bar" aria-hidden="true"></span>
-                <p class="hero__footer-text">An interactive clinical case experience</p>
-            </div>
-        </section>
+      <div class="footer-note">
+        <div class="bar"></div>
+        <span>An interactive medical rep training experience</span>
+      </div>
+    </div>
 
-        <section class="hero__photo-panel" aria-hidden="true">
-            <img class="hero__photo" src="/patient-hero.jpg" alt="">
-        </section>
-    </main>
+    <div class="right">
+      <img class="photo" src="/photo-panel.png" alt="AI doctor avatar with Alzheimer's-focus and sample question cards" />
+    </div>
+  </div>
+
 <script>
-document.getElementById('startBtn').addEventListener('click', function(e) {
+document.getElementById('startBtn').addEventListener('click', function (e) {
     e.preventDefault();
     var token = sessionStorage.getItem('jadwa_token');
     if (!token) { window.location.href = '/login'; return; }

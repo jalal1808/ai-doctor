@@ -1,0 +1,27 @@
+# Keep line endings consistent in the repo (LF) regardless of contributor OS.
+* text=auto
+
+*.py    text
+*.ts    text
+*.tsx   text
+*.js    text
+*.mjs   text
+*.json  text
+*.css   text
+*.html  text
+*.md    text
+*.yml   text
+*.conf  text
+*.sh    text eol=lf
+Dockerfile text
+
+# Binary assets — never line-ending-converted, never diffed as text
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.woff  binary
+*.woff2 binary
+
+# Lockfile: keep it out of diffs/reviews, but still versioned
+package-lock.json -diff linguist-generated

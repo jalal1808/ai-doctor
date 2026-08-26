@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lilly · Kisunla AI Patient Simulator",
-  description: "Kisunla AI Patient Simulator · HCP Training",
+  title: "Lilly · Kisunla AI Doctor Simulation",
+  description: "Kisunla AI Doctor Simulation · Medical Rep Training",
 };
 
 export const viewport = {

@@ -235,7 +235,7 @@ export default function Page() {
       const data = await res.json();
       setSummary(data.summary || "Session complete.");
     } catch {
-      setSummary("Consultation complete. Review the history and findings you gathered from Farah Siddiqui during this session.");
+      setSummary("Call complete. Review how you detailed Kisunla and how you handled Dr. Khan's questions during this session.");
     } finally {
       setSummarizing(false);
     }
@@ -319,17 +319,17 @@ export default function Page() {
             <img src="/lilly-logo.png" alt="Lilly" className="h-8 flex-shrink-0" />
             <div>
               <p className="text-xs text-gray-400 uppercase tracking-wider leading-none mb-0.5">Session Complete</p>
-              <h2 className="text-lg font-bold text-gray-900 leading-none">Consultation Summary</h2>
+              <h2 className="text-lg font-bold text-gray-900 leading-none">Call Summary</h2>
             </div>
           </div>
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 mb-4">
             <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
               <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-sm">F</span>
+                <span className="text-white font-bold text-sm">A</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-gray-900">Farah Siddiqui</p>
-                <p className="text-xs text-gray-400">Patient · Memory Clinic</p>
+                <p className="text-sm font-semibold text-gray-900">Dr. Ahmed Khan</p>
+                <p className="text-xs text-gray-400">Consultant Neurologist · Memory Clinic</p>
               </div>
               <div className="ml-auto">
                 <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700 font-medium">Session Ended</span>
@@ -437,7 +437,7 @@ export default function Page() {
         <div className="topbar">
           <div className="topbar-left">
             <img src="/lilly-logo.png" alt="Lilly" style={{ height: 28, objectFit: 'contain' }} />
-            <h1>Kisunla · AI Patient Simulator</h1>
+            <h1>Kisunla · AI Doctor Simulation</h1>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#9fb0c9' }}>
             {isActive && <><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} /> Live</>}
@@ -448,7 +448,7 @@ export default function Page() {
         {/* VIDEO WRAP */}
         <div className="video-wrap">
 
-          {/* MAIN VIDEO — Farah Siddiqui (AI patient) avatar */}
+          {/* MAIN VIDEO — Dr. Ahmed Khan (AI doctor) avatar */}
           <div className="main-video">
             <div className="video-slot">
               <video ref={anam.videoRef} autoPlay playsInline />
@@ -459,12 +459,12 @@ export default function Page() {
               {isActive ? (anam.isSpeaking ? 'SPEAKING' : 'REC') : 'WAITING'}
             </div>
 
-            <div className="name-tag">Farah Siddiqui</div>
+            <div className="name-tag">Dr. Ahmed Khan</div>
 
             {isActive && (
               <div className="speak-indicator">
                 {anam.isSpeaking
-                  ? <><span className="speak-dot" style={{ background: '#22c55e' }} /> Farah is speaking</>
+                  ? <><span className="speak-dot" style={{ background: '#22c55e' }} /> Dr. Khan is speaking</>
                   : <><span className="speak-dot" style={{ background: '#3b82f6', animationDuration: '2s' }} /> Listening…</>
                 }
               </div>
@@ -472,7 +472,7 @@ export default function Page() {
 
             {!isActive && (
               <div className="start-overlay">
-                <div style={{ fontSize: 14, color: '#9fb0c9', marginBottom: 4 }}>Farah Siddiqui · Patient, 69 · Memory Clinic</div>
+                <div style={{ fontSize: 14, color: '#9fb0c9', marginBottom: 4 }}>Dr. Ahmed Khan · Consultant Neurologist · Memory Clinic</div>
                 {isConnecting ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#22c55e', fontSize: 13 }}>
                     <span className="speak-dot" /> Connecting to session…
@@ -484,7 +484,7 @@ export default function Page() {
             )}
           </div>
 
-          {/* PiP — doctor's camera */}
+          {/* PiP — rep's camera */}
           <div className="pip-panel"><div className="pip">
             <div className="video-slot">
               <video ref={cameraVideoRef} autoPlay playsInline muted />
@@ -500,7 +500,7 @@ export default function Page() {
             <div className="pip-mic" style={{ background: isMuted ? '#e5484d' : '#22c55e', color: isMuted ? '#fff' : '#06210f' }}>
               {isMuted ? '🔇' : '🎤'}
             </div>
-            <div className="pip-name">You (Doctor)</div>
+            <div className="pip-name">You (Rep)</div>
           </div></div>
         </div>
 
