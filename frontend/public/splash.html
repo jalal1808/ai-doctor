@@ -3,32 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-<title>Welcome · AI Doctor Simulation</title>
+<title>Welcome · Abbott Duphaston AI Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --red:#D52B1E; --red-bright:#e0362a; --red-dark:#b8241a;
-    --ink:#1a1a1a; --muted:#2f2f2f; --muted-2:#6b6b6b;
-    --panel-1:#f6f6f7; --panel-2:#fdfdfd; --panel-3:#f1f1f3;
+    /* Sampled directly from the approved splash artwork. */
+    --purple:#8052B0; --purple-bright:#9163c0; --purple-dark:#6f41a3; --purple-deep:#5c3489;
+    --ink:#1d2c56; --muted:#33406a; --muted-2:#6b7089;
+    --bg-1:#f6f3fa; --bg-2:#f3e8f6; --bg-3:#efe6f4;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;}
   body{
-    font-family:"Montserrat",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);
-    background:var(--panel-2);
+    background:var(--bg-1);
   }
 
   /* Real flex layout — fills the viewport exactly, both axes, at every
      window size. No baked-in raster to scale/crop/letterbox: the text
      panel reflows (never cropped), the photo panel crops its own image
      via object-fit:cover (reframing, not stretching — no distortion). */
+  /* The page gradient lives on the shell, not on either panel, so the photo's
+     alpha-feathered left edge dissolves into one continuous ground — there is
+     no per-panel background for a seam to form against. */
   .shell{
     display:flex;
     width:100vw;height:100dvh;
     overflow:hidden;
+    background:linear-gradient(160deg, var(--bg-1) 0%, #f7f4fa 38%, var(--bg-3) 74%, var(--bg-2) 100%);
   }
 
   /* ── Left — real text, always fully visible ─────────────────────── */
@@ -37,67 +42,65 @@
     container-type:inline-size;
     position:relative;
     display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
-    padding:clamp(22px,4vh,42px) clamp(20px,8.6cqw,62px);
-    min-width:0;
-    background:
-      radial-gradient(85% 70% at 42% 44%, #ffffff 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0) 78%),
-      linear-gradient(155deg, #eeeef0 0%, #f7f7f8 40%, #f3f3f5 72%, #ededf0 100%);
+    padding:clamp(22px,4.5vh,44px) clamp(20px,9.1cqw,64px);
+    background:radial-gradient(85% 70% at 42% 44%, #ffffff 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0) 78%);
   }
-  /* Soft Lilly-red ribbon sweeping across the lower-left corner. */
+  /* Soft violet ribbon sweeping across the lower-left corner — it picks up
+     the same sweep that is baked into the left edge of the photo panel. */
   .wave{
     position:absolute;left:0;bottom:0;
-    width:96%;height:auto;
+    width:100%;height:auto;
     pointer-events:none;user-select:none;
   }
   .left > *:not(.wave){position:relative;z-index:1;}
 
-  .logo{height:clamp(34px,7.6vh,78px);width:auto;flex-shrink:0;}
+  .logo{height:clamp(34px,8.5vh,80px);width:auto;flex-shrink:0;}
 
-  .hero{max-width:520px;width:100%;}
+  .hero{max-width:553px;width:100%;}
   .eyebrow{
-    font-weight:700;color:var(--red);margin:0;
-    font-size:clamp(11px,2.96cqw,18px);letter-spacing:0.15em;
+    font-weight:700;color:var(--purple);margin:0;
+    font-size:clamp(11px,3.44cqw,19px);letter-spacing:0.17em;
+    text-transform:uppercase;
   }
   h1{
-    font-weight:800;line-height:1.07;margin:0;
-    font-size:clamp(28px,12.7cqw,76px);
-    letter-spacing:-0.015em;
-    margin-top:clamp(8px,1.4vh,18px);
+    font-weight:800;line-height:1.04;margin:0;
+    font-size:clamp(29px,12.3cqw,68px);
+    letter-spacing:-0.02em;color:var(--ink);
+    margin-top:clamp(8px,1.5vh,20px);
   }
   h1 span{display:block;}
-  h1 .line-ink{color:var(--ink);}
-  h1 .line-red{color:var(--red);}
 
   .subtitle{
     color:var(--muted);margin:0;font-weight:500;
-    font-size:clamp(14px,4.24cqw,26px);line-height:1.45;
+    font-size:clamp(14px,5.06cqw,28px);line-height:1.42;
     margin-top:clamp(12px,2.4vh,30px);
+    max-width:66%;
   }
 
   .start-btn{
     display:inline-flex;align-items:center;justify-content:space-between;gap:16px;
-    width:min(460px,100%);
-    background:linear-gradient(180deg,var(--red-bright) 0%,var(--red) 58%,var(--red-dark) 100%);
+    width:min(553px,100%);
+    background:var(--purple);
     color:#fff;font-weight:600;font-family:inherit;
     border:none;cursor:pointer;text-align:left;
-    margin-top:clamp(16px,3.2vh,40px);
-    padding:clamp(13px,2.65vh,25px) clamp(20px,6.06cqw,36px);
-    border-radius:999px;font-size:clamp(15px,4.14cqw,25px);
-    box-shadow:0 12px 26px rgba(180,30,20,0.28);
+    margin-top:clamp(16px,3.4vh,42px);
+    padding:clamp(13px,2.6vh,24px) clamp(20px,6.51cqw,36px);
+    border-radius:999px;font-size:clamp(15px,5.42cqw,30px);
+    box-shadow:0 14px 30px rgba(92,52,137,0.26);
     transition:background .15s ease, box-shadow .15s ease, transform .1s ease;
   }
   .start-btn:hover{
-    background:linear-gradient(180deg,#e84639 0%,#c72c1f 58%,var(--red-dark) 100%);
-    box-shadow:0 16px 32px rgba(180,30,20,0.38);
+    background:var(--purple-dark);
+    box-shadow:0 18px 38px rgba(92,52,137,0.36);
   }
   .start-btn:active{transform:scale(0.98);}
-  .start-btn:focus-visible{outline:3px solid #7a1610;outline-offset:4px;}
-  .start-btn svg{flex-shrink:0;width:clamp(17px,4.78cqw,29px);height:auto;transition:transform .15s ease;}
+  .start-btn:focus-visible{outline:3px solid var(--purple-deep);outline-offset:4px;}
+  .start-btn svg{flex-shrink:0;width:clamp(17px,5.79cqw,32px);height:auto;transition:transform .15s ease;}
   .start-btn:hover svg{transform:translateX(5px);}
 
-  .footer-note{display:flex;align-items:center;gap:clamp(9px,2.5cqw,15px);flex-shrink:0;}
-  .footer-note .bar{width:3px;align-self:stretch;background:var(--red);min-height:clamp(18px,2.6vh,28px);}
-  .footer-note span{font-size:clamp(11px,2.84cqw,17px);color:var(--muted-2);font-weight:500;}
+  .footer-note{display:flex;align-items:center;gap:clamp(9px,2.71cqw,15px);flex-shrink:0;}
+  .footer-note .bar{width:4px;align-self:stretch;background:var(--purple-dark);min-height:clamp(18px,2.8vh,32px);}
+  .footer-note span{font-size:clamp(11px,3.07cqw,17px);color:var(--muted-2);font-weight:500;}
 
   /* ── Right — photo + cards ────────────────────────────────────────
      The two info cards are baked into the raster, so the panel cannot be
@@ -111,7 +114,6 @@
     height:100%;
     aspect-ratio:972 / 941;
     position:relative;
-    background:#e9eaee;
     overflow:hidden;
   }
   .right img{
@@ -120,12 +122,6 @@
     object-fit:cover;object-position:center;
     display:block;
     user-select:none;-webkit-user-drag:none;
-  }
-  /* Feathers the seam so the photo's wall melts into the left panel. */
-  .right::after{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:5%;
-    background:linear-gradient(90deg, #ededf0 0%, rgba(237,237,240,0) 100%);
-    pointer-events:none;
   }
 
   /* Stack when narrow, and when the window is too square for the split to
@@ -141,20 +137,18 @@
          space-between then spreads whatever height is left over. */
       justify-content:space-between;gap:clamp(18px,3.5vh,30px);
       padding:clamp(24px,4vh,34px) 6vw clamp(26px,4vh,34px);
+      container-type:normal;
     }
     .right{
       flex:0 0 auto;order:1;
       width:100%;height:auto;
       aspect-ratio:972 / 941;
     }
-    .right::after{display:none;}
-    .logo{height:clamp(34px,6vh,46px);}
-    .eyebrow{font-size:12px;}
-    .left{container-type:normal;}
+    .logo{height:clamp(34px,6vh,50px);}
     .eyebrow{font-size:clamp(11px,1.5vw,14px);}
     h1{font-size:clamp(30px,5.6vw,52px);}
-    .subtitle{font-size:clamp(15px,2.4vw,22px);}
-    .start-btn{font-size:clamp(15px,2.2vw,20px);width:min(360px,100%);padding:15px 26px;}
+    .subtitle{font-size:clamp(15px,2.4vw,22px);max-width:none;}
+    .start-btn{font-size:clamp(15px,2.2vw,20px);width:min(380px,100%);padding:15px 26px;}
     .footer-note span{font-size:clamp(12px,1.5vw,15px);}
     .start-btn svg{width:21px;}
     .wave{width:130%;opacity:.85;}
@@ -167,14 +161,14 @@
       <svg class="wave" viewBox="0 0 640 300" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="ribbonFill" x1="0" y1="300" x2="640" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#D52B1E" stop-opacity="0.07" />
-            <stop offset="55%" stop-color="#D52B1E" stop-opacity="0.03" />
-            <stop offset="100%" stop-color="#D52B1E" stop-opacity="0" />
+            <stop offset="0%" stop-color="#8052B0" stop-opacity="0.10" />
+            <stop offset="55%" stop-color="#8052B0" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="#8052B0" stop-opacity="0" />
           </linearGradient>
           <linearGradient id="ribbonLine" x1="0" y1="300" x2="640" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#D52B1E" stop-opacity="0.34" />
-            <stop offset="60%" stop-color="#D52B1E" stop-opacity="0.16" />
-            <stop offset="100%" stop-color="#D52B1E" stop-opacity="0" />
+            <stop offset="0%" stop-color="#8052B0" stop-opacity="0.42" />
+            <stop offset="60%" stop-color="#a06fce" stop-opacity="0.20" />
+            <stop offset="100%" stop-color="#a06fce" stop-opacity="0" />
           </linearGradient>
         </defs>
         <path d="M-40 320 C 140 250, 330 268, 700 176 L700 320 Z" fill="url(#ribbonFill)" />
@@ -185,19 +179,20 @@
         <path d="M-40 231 C 158 170, 343 194, 700  98" stroke="url(#ribbonLine)" stroke-width="0.8" />
       </svg>
 
-      <img class="logo" src="/lilly-logo.png" alt="Lilly" />
+      <img class="logo" src="/abbott-duphaston-logo.png" alt="Abbott · Duphaston" />
 
       <div class="hero">
-        <p class="eyebrow">AI DOCTOR SIMULATION</p>
+        <p class="eyebrow">AI Patient Simulator</p>
         <h1>
-          <span class="line-ink">Welcome to</span>
-          <span class="line-red">AI Doctor</span>
-          <span class="line-red">Simulation</span>
+          <span>Welcome to the</span>
+          <span>Threatened</span>
+          <span>Miscarriage</span>
+          <span>Simulation</span>
         </h1>
-        <p class="subtitle">Practice smarter. Engage better.<br />Perform stronger.</p>
+        <p class="subtitle">Assess the patient. Explore the symptoms. Make your clinical decision.</p>
 
         <button class="start-btn" id="startBtn" type="button">
-          Start Simulation
+          Start Now
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 12h15M13 6l6 6-6 6" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -206,21 +201,21 @@
 
       <div class="footer-note">
         <div class="bar"></div>
-        <span>An interactive medical rep training experience</span>
+        <span>An interactive clinical case experience</span>
       </div>
     </div>
 
     <div class="right">
-      <img class="photo" src="/photo-panel.png" alt="AI doctor avatar with Alzheimer's-focus and sample question cards" />
+      <img class="photo" src="/abbott-photo-panel.png" alt="AI patient avatar with pregnancy insight and sample question cards" />
     </div>
   </div>
 
 <script>
-document.getElementById('startBtn').addEventListener('click', function (e) {
+document.getElementById("startBtn").addEventListener("click", function (e) {
     e.preventDefault();
-    var token = sessionStorage.getItem('jadwa_token');
-    if (!token) { window.location.href = '/login'; return; }
-    window.location.href = '/';
+    var token = sessionStorage.getItem("jadwa_token");
+    if (!token) { window.location.href = "/login"; return; }
+    window.location.href = "/";
 });
 </script>
 </body>

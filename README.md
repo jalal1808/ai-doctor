@@ -1,10 +1,12 @@
-# Kisunla AI Doctor Simulation
+# Abbott Duphaston AI Patient Simulator
 
-A voice-driven training simulator that lets a medical representative practice
-detailing Kisunla (donanemab) to **Dr. Ahmed Khan**, an AI-voiced, AI-rendered
-consultant neurologist and memory disorder specialist. The rep talks out loud; the
-doctor listens, challenges claims, presents patient cases, and responds in natural
-speech through a live avatar, and can be interrupted like a real conversation.
+A voice-driven clinical case simulator that lets a doctor practise assessing
+**Mariam Ahmed**, an AI-voiced, AI-rendered patient — 29 years old, 8 weeks pregnant,
+presenting to an obstetrics clinic with light vaginal spotting consistent with
+threatened miscarriage. The doctor talks out loud and leads the consultation; the
+patient answers from case memory, reveals her history progressively, asks her own
+questions, and responds in natural speech through a live avatar, and can be
+interrupted like a real conversation.
 
 ## How it works
 
@@ -17,10 +19,10 @@ nginx  (:8085 → :80 in-container)
    └── /api/*       → backend  (FastAPI, :8000)
                          ├── /api/auth      simple username/password gate → signed token
                          ├── /api/anam      mints a short-lived Anam.ai session token
-                         │                  (renders Dr. Khan's talking-head avatar)
+                         │                  (renders Mariam's talking-head avatar)
                          └── /api/session/relay
                                             WebSocket relay to OpenAI's Realtime API
-                                            (speech-to-speech conversation as Dr. Khan,
+                                            (speech-to-speech conversation as Mariam,
                                             using the persona/history baked into the
                                             backend prompt)
 ```
@@ -70,7 +72,7 @@ At minimum, set in `.env`:
 |---|---|---|
 | `OPENAI_API_KEY` | ✅ | OpenAI key with Realtime API access |
 | `ANAM_API_KEY` | ✅ | Anam.ai API key |
-| `ANAM_PERSONA_ID` / `ANAM_AVATAR_ID` | ✅ | Which Anam avatar to render (avatar id is preferred; persona id used as fallback). Pick one that suits Dr. Ahmed Khan — the avatar and voice are config, not code, so a mismatched persona is the usual cause of "right words, wrong face". |
+| `ANAM_PERSONA_ID` / `ANAM_AVATAR_ID` | ✅ | Which Anam avatar to render (avatar id is preferred; persona id used as fallback). Pick one that suits Mariam Ahmed — a 29-year-old female patient — the avatar and voice are config, not code, so a mismatched persona is the usual cause of "right words, wrong face". |
 | `ANAM_VOICE_ID` | ✅ | Anam voice to speak with |
 | `APP_USERNAME` / `APP_PASSWORD` | ✅ | Login credentials for the demo gate |
 | `JWT_SECRET` | ✅ | Random string used to sign session tokens — set your own before deploying |
@@ -126,8 +128,8 @@ straight to `/` without a token bounces you back to the login screen.
 
 ## Editing the simulation
 
-Dr. Khan's persona — his opening line, attitudes, patient cases, comparison questions and
-the claims he pushes back on — is a single prompt string, `PHARMA_PROMPT` at the top of
+Mariam's persona — her opening line, case memory, disclosure rules, the questions she asks
+and the safety gates she holds to — is a single prompt string, `PATIENT_PROMPT` at the top of
 [backend/services/openai_realtime.py](backend/services/openai_realtime.py). Edit it and
 restart the backend; nothing else needs to change. The session summary's grading framing
 lives in `backend/routers/session.py`, and the welcome screen is
@@ -148,7 +150,7 @@ ai-patient/
 │   │   ├── anam.py            /api/anam — mints Anam avatar session tokens
 │   │   └── session.py         /api/session — realtime relay + summary endpoint
 │   └── services/
-│       └── openai_realtime.py WebSocket bridge to OpenAI Realtime API + doctor prompt
+│       └── openai_realtime.py WebSocket bridge to OpenAI Realtime API + patient prompt
 ├── frontend/
 │   ├── app/
 │   │   ├── page.tsx            main simulation screen
@@ -158,8 +160,8 @@ ai-patient/
 │   │   └── hooks/               useAnam.ts, useRealtimeRelay.ts
 │   ├── public/
 │   │   ├── splash.html         welcome screen — login lands here, Start enters the app
-│   │   ├── photo-panel.png     welcome-screen hero
-│   │   └── lilly-logo.png      brand mark, used by the welcome + login screens
+│   │   ├── abbott-photo-panel.png    welcome-screen hero
+│   │   └── abbott-duphaston-logo.png brand mark, used by the welcome + login screens
 │   ├── design/                 static design sources, not served (see design/README.md)
 │   └── ...
 └── nginx/
@@ -171,7 +173,7 @@ ai-patient/
 - **Avatar doesn't load / "Anam token error"** — check `ANAM_API_KEY`,
   `ANAM_AVATAR_ID`/`ANAM_PERSONA_ID`, and `ANAM_VOICE_ID` are correct and the Anam
   account has an active persona configured with that voice.
-- **No response from the doctor / WebSocket closes immediately** — check
+- **No response from the patient / WebSocket closes immediately** — check
   `OPENAI_API_KEY` has Realtime API access, and that the model in `OPENAI_MODEL` is
   available to your account.
 - **401 on login** — confirm `APP_USERNAME`/`APP_PASSWORD` in your `.env` match what

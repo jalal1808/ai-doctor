@@ -5,6 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Abbott · Duphaston palette, sampled from the approved splash artwork.
+        brand: {
+          DEFAULT: "#8052B0",
+          dark: "#6f41a3",
+          deep: "#5c3489",
+          light: "#f4eefa",
+          ink: "#1d2c56",
+        },
         dt: {
           red: "#D52B1E",
           dark: "#0e0e0e",

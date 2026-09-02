@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lilly · Kisunla AI Doctor Simulation",
-  description: "Kisunla AI Doctor Simulation · Medical Rep Training",
+  title: "Abbott · Duphaston AI Patient Simulator",
+  description: "Abbott Duphaston AI Patient Simulator · Threatened Miscarriage Case",
 };
 
 export const viewport = {
@@ -19,7 +19,7 @@ export const viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={jakarta.className}>{children}</body>
     </html>
   );
 }

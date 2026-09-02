@@ -38,7 +38,7 @@ export default function LoginPage() {
     <div
       className="min-h-screen flex items-center justify-center"
       style={{
-        background: "linear-gradient(135deg, #f0f4f8 0%, #e8edf3 100%)",
+        background: "linear-gradient(160deg, #f6f3fa 0%, #f7f4fa 38%, #efe6f4 74%, #f3e8f6 100%)",
         padding: "clamp(16px, 4vw, 48px)",
       }}
     >
@@ -47,15 +47,15 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="flex flex-col items-center" style={{ marginBottom: "clamp(24px, 4vh, 48px)" }}>
           <img
-            src="/lilly-logo.png"
-            alt="Lilly"
-            style={{ height: "clamp(72px, 10vw, 110px)", objectFit: "contain", marginBottom: "clamp(10px, 1.5vh, 18px)" }}
+            src="/abbott-duphaston-logo.png"
+            alt="Abbott · Duphaston"
+            style={{ height: "clamp(46px, 6vw, 76px)", objectFit: "contain", marginBottom: "clamp(10px, 1.5vh, 18px)" }}
           />
-          <p style={{ fontSize: "clamp(12px, 1.2vw, 16px)", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#102643", margin: 0 }}>
-            AI Doctor Simulation
+          <p style={{ fontSize: "clamp(12px, 1.2vw, 16px)", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#1d2c56", margin: 0 }}>
+            AI Patient Simulator
           </p>
           <p style={{ fontSize: "clamp(11px, 1vw, 14px)", color: "#9ca3af", marginTop: 6, letterSpacing: "0.05em" }}>
-            Medical Rep Training Platform
+            An interactive clinical case experience
           </p>
         </div>
 
@@ -65,11 +65,11 @@ export default function LoginPage() {
             background: "#fff",
             borderRadius: "clamp(12px, 2vw, 20px)",
             padding: "clamp(24px, 4vw, 48px)",
-            border: "1px solid rgba(16,38,67,0.12)",
-            boxShadow: "0 20px 60px rgba(16,38,67,0.10)",
+            border: "1px solid rgba(29,44,86,0.10)",
+            boxShadow: "0 20px 60px rgba(92,52,137,0.10)",
           }}
         >
-          <h2 style={{ fontSize: "clamp(16px, 1.5vw, 22px)", fontWeight: 600, color: "#102643", marginBottom: "clamp(20px, 3vh, 32px)", marginTop: 0 }}>
+          <h2 style={{ fontSize: "clamp(16px, 1.5vw, 22px)", fontWeight: 600, color: "#1d2c56", marginBottom: "clamp(20px, 3vh, 32px)", marginTop: 0 }}>
             Sign in to continue
           </h2>
 
@@ -92,7 +92,7 @@ export default function LoginPage() {
                   background: "#f9fafb", fontSize: "clamp(13px, 1.2vw, 16px)",
                   color: "#111827", outline: "none", transition: "box-shadow 0.2s",
                 }}
-                onFocus={(e) => (e.target.style.boxShadow = "0 0 0 2px #D52B1E")}
+                onFocus={(e) => (e.target.style.boxShadow = "0 0 0 2px #8052B0")}
                 onBlur={(e) => (e.target.style.boxShadow = "")}
               />
             </div>
@@ -115,7 +115,7 @@ export default function LoginPage() {
                   background: "#f9fafb", fontSize: "clamp(13px, 1.2vw, 16px)",
                   color: "#111827", outline: "none", transition: "box-shadow 0.2s",
                 }}
-                onFocus={(e) => (e.target.style.boxShadow = "0 0 0 2px #D52B1E")}
+                onFocus={(e) => (e.target.style.boxShadow = "0 0 0 2px #8052B0")}
                 onBlur={(e) => (e.target.style.boxShadow = "")}
               />
             </div>
@@ -133,7 +133,7 @@ export default function LoginPage() {
                 width: "100%",
                 padding: "clamp(12px, 2vh, 18px)",
                 borderRadius: 12, border: "none",
-                background: "linear-gradient(135deg, #D52B1E 0%, #EB5B50 100%)",
+                background: "linear-gradient(135deg, #8052B0 0%, #9b6fc7 100%)",
                 color: "#fff", fontSize: "clamp(13px, 1.2vw, 16px)",
                 fontWeight: 700, letterSpacing: "0.15em", cursor: loading ? "not-allowed" : "pointer",
                 opacity: loading ? 0.5 : 1, transition: "opacity 0.2s, box-shadow 0.2s",
@@ -146,7 +146,7 @@ export default function LoginPage() {
         </div>
 
         <p style={{ textAlign: "center", fontSize: "clamp(11px, 1vw, 13px)", color: "#9ca3af", marginTop: "clamp(16px, 2vh, 24px)" }}>
-          Lilly · Authorized Personnel Only
+          Abbott · Authorized Personnel Only
         </p>
       </div>
     </div>
